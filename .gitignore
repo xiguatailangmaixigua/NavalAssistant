@@ -40,3 +40,10 @@ Thumbs.db
 # 临时任务文件
 task.md
 implementation_plan.md
+
+# Web frontend
+web/frontend/.next/
+web/frontend/node_modules/
+
+# Annotation data (private notes)
+web/data/

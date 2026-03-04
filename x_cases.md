@@ -1,0 +1,1 @@
+https://x.com/GoJun315/status/2017862946433732869

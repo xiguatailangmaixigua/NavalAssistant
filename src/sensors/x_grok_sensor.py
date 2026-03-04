@@ -98,5 +98,4 @@ if __name__ == "__main__":
         print("Usage: python x_grok_sensor.py <query>")
         print("Example: python x_grok_sensor.py 'AI Agents'")
     else:
-        q = sys.argv[1]
-        fetch_grok_intel(q)
+        fetch_grok_intel(sys.argv[1])

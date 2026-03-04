@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Base styles */
+:root {
+  --highlight-yellow: rgba(250, 204, 21, 0.4);
+  --highlight-green: rgba(74, 222, 128, 0.4);
+  --highlight-blue: rgba(96, 165, 250, 0.4);
+  --highlight-pink: rgba(244, 114, 182, 0.4);
+  --highlight-purple: rgba(192, 132, 252, 0.4);
+}
+
+body {
+  @apply bg-gray-50 text-gray-900 antialiased;
+}
+
+/* Prose customizations for Chinese typography */
+.prose {
+  @apply text-gray-800;
+}
+
+.prose p {
+  @apply my-4 leading-relaxed;
+}
+
+/* Emoji section headers - make them stand out */
+.prose h2:has(+ p),
+.prose h2 {
+  @apply text-xl font-semibold mt-8 mb-4 pb-2 border-b border-gray-200;
+}
+
+.prose h3 {
+  @apply text-lg font-medium mt-6 mb-3;
+}
+
+/* Links open in new window indicator */
+.prose a[target="_blank"]::after {
+  content: " ↗";
+  @apply text-xs text-gray-400;
+}
+
+/* Highlight colors */
+mark[data-color="yellow"] {
+  background-color: var(--highlight-yellow);
+}
+
+mark[data-color="green"] {
+  background-color: var(--highlight-green);
+}
+
+mark[data-color="blue"] {
+  background-color: var(--highlight-blue);
+}
+
+mark[data-color="pink"] {
+  background-color: var(--highlight-pink);
+}
+
+mark[data-color="purple"] {
+  background-color: var(--highlight-purple);
+}
+
+mark {
+  @apply rounded px-0.5 cursor-pointer transition-all;
+}
+
+mark:hover {
+  @apply ring-2 ring-offset-1 ring-gray-400;
+}
+
+/* Code block styling */
+.prose pre {
+  @apply rounded-lg my-4 overflow-x-auto;
+}
+
+.prose code {
+  @apply text-sm;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  @apply w-2 h-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded hover:bg-gray-400;
+}
+
+/* Selection styling */
+::selection {
+  @apply bg-blue-200;
+}
+
+/* Sidebar transitions */
+.sidebar-enter {
+  @apply translate-x-full;
+}
+
+.sidebar-enter-active {
+  @apply translate-x-0 transition-transform duration-300;
+}
+
+/* Report list item hover */
+.report-item {
+  @apply transition-all duration-150;
+}
+
+.report-item:hover {
+  @apply bg-white shadow-sm -translate-y-0.5;
+}

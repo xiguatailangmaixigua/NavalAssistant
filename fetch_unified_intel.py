@@ -16,17 +16,13 @@ import json
 from datetime import datetime, timedelta
 
 # --- Path Setup ---
-# Add news-aggregator-skill to path
-NEWS_SKILL_PATH = r"D:\Skills\news-aggregator-skill\scripts"
-if NEWS_SKILL_PATH not in sys.path:
-    sys.path.insert(0, NEWS_SKILL_PATH)
-
 # Add local src for sensors
 LOCAL_SRC_PATH = os.path.join(os.path.dirname(__file__), 'src')
 if LOCAL_SRC_PATH not in sys.path:
     sys.path.insert(0, LOCAL_SRC_PATH)
 
 # --- Imports: External (news-aggregator-skill) ---
+NEWS_AGGREGATOR_AVAILABLE = False
 try:
     from fetch_news import (
         fetch_hackernews,
@@ -36,10 +32,10 @@ try:
         fetch_v2ex,
         filter_items
     )
+    NEWS_AGGREGATOR_AVAILABLE = True
 except ImportError as e:
-    print(f"[ERROR] Cannot import news-aggregator: {e}")
-    print("Please ensure D:\\Skills\\news-aggregator-skill is cloned.")
-    sys.exit(1)
+    print(f"[WARN] Cannot import news-aggregator: {e}")
+    print("Skipping external news sources (HN, 36Kr, etc).")
 
 # --- Imports: Local Sensors ---
 try:
@@ -130,50 +126,53 @@ def fetch_all_sources(limit_per_source: int = 10) -> dict:
     }
     
     # ========== EXTERNAL SOURCES (news-aggregator-skill) ==========
-    print("[*] Fetching Hacker News...")
-    try:
-        hn_items = fetch_hackernews(limit=limit_per_source)
-        intel["tech_trends"].extend([
-            {**item, "category": "Hacker News"} for item in hn_items
-        ])
-    except Exception as e:
-        print(f"  [WARN] HN failed: {e}")
-    
-    print("[*] Fetching GitHub Trending...")
-    try:
-        gh_items = fetch_github(limit=limit_per_source)
-        intel["tech_trends"].extend([
-            {**item, "category": "GitHub"} for item in gh_items
-        ])
-    except Exception as e:
-        print(f"  [WARN] GitHub failed: {e}")
-    
-    print("[*] Fetching 36Kr...")
-    try:
-        kr_items = fetch_36kr(limit=limit_per_source)
-        intel["capital_flow"].extend([
-            {**item, "category": "36Kr"} for item in kr_items
-        ])
-    except Exception as e:
-        print(f"  [WARN] 36Kr failed: {e}")
-    
-    print("[*] Fetching WallStreetCN...")
-    try:
-        ws_items = fetch_wallstreetcn(limit=limit_per_source)
-        intel["capital_flow"].extend([
-            {**item, "category": "WallStreetCN"} for item in ws_items
-        ])
-    except Exception as e:
-        print(f"  [WARN] WallStreetCN failed: {e}")
-    
-    print("[*] Fetching V2EX Hot...")
-    try:
-        v2_items = fetch_v2ex(limit=limit_per_source)
-        intel["community"].extend([
-            {**item, "category": "V2EX"} for item in v2_items
-        ])
-    except Exception as e:
-        print(f"  [WARN] V2EX failed: {e}")
+    if NEWS_AGGREGATOR_AVAILABLE:
+        print("[*] Fetching Hacker News...")
+        try:
+            hn_items = fetch_hackernews(limit=limit_per_source)
+            intel["tech_trends"].extend([
+                {**item, "category": "Hacker News"} for item in hn_items
+            ])
+        except Exception as e:
+            print(f"  [WARN] HN failed: {e}")
+        
+        print("[*] Fetching GitHub Trending...")
+        try:
+            gh_items = fetch_github(limit=limit_per_source)
+            intel["tech_trends"].extend([
+                {**item, "category": "GitHub"} for item in gh_items
+            ])
+        except Exception as e:
+            print(f"  [WARN] GitHub failed: {e}")
+        
+        print("[*] Fetching 36Kr...")
+        try:
+            kr_items = fetch_36kr(limit=limit_per_source)
+            intel["capital_flow"].extend([
+                {**item, "category": "36Kr"} for item in kr_items
+            ])
+        except Exception as e:
+            print(f"  [WARN] 36Kr failed: {e}")
+        
+        print("[*] Fetching WallStreetCN...")
+        try:
+            ws_items = fetch_wallstreetcn(limit=limit_per_source)
+            intel["capital_flow"].extend([
+                {**item, "category": "WallStreetCN"} for item in ws_items
+            ])
+        except Exception as e:
+            print(f"  [WARN] WallStreetCN failed: {e}")
+        
+        print("[*] Fetching V2EX Hot...")
+        try:
+            v2_items = fetch_v2ex(limit=limit_per_source)
+            intel["community"].extend([
+                {**item, "category": "V2EX"} for item in v2_items
+            ])
+        except Exception as e:
+            print(f"  [WARN] V2EX failed: {e}")
+    else:
+        print("[INFO] External news aggregator not available. Skipping HN, GitHub, 36Kr, V2EX.")
     
     # ========== LOCAL SENSORS ==========
     if PH_AVAILABLE:
