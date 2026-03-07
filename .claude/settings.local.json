@@ -154,7 +154,8 @@
       "WebFetch(domain:www.browseract.com)",
       "WebFetch(domain:open.substack.com)",
       "WebFetch(domain:getpodcast.com)",
-      "WebFetch(domain:app.daily.dev)"
+      "WebFetch(domain:app.daily.dev)",
+      "Bash(claude --history)"
     ]
   }
 }

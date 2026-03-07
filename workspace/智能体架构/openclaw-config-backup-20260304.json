@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.26",
+    "lastTouchedAt": "2026-03-04T05:26:26.335Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-04T05:24:57.156Z",
+    "lastRunVersion": "2026.2.26",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "agents": {
+    "list": [
+      {
+        "id": "ceo",
+        "workspace": "/Users/zhouqingyi/repos/openclaw-workspace/workspace-ceo",
+        "agentDir": "/Users/zhouqingyi/repos/openclaw-workspace/agents/ceo/agent"
+      },
+      {
+        "id": "content",
+        "workspace": "/Users/zhouqingyi/repos/openclaw-workspace/workspace-team",
+        "agentDir": "/Users/zhouqingyi/repos/openclaw-workspace/agents/content/agent",
+        "tools": {
+          "allow": [
+            "browser",
+            "write",
+            "edit"
+          ],
+          "deny": [
+            "exec",
+            "nodes"
+          ]
+        }
+      },
+      {
+        "id": "sales",
+        "workspace": "/Users/zhouqingyi/repos/openclaw-workspace/workspace-team",
+        "agentDir": "/Users/zhouqingyi/repos/openclaw-workspace/agents/sales/agent",
+        "tools": {
+          "allow": [
+            "browser",
+            "write"
+          ],
+          "deny": [
+            "exec",
+            "nodes"
+          ]
+        }
+      },
+      {
+        "id": "analyst",
+        "workspace": "/Users/zhouqingyi/repos/openclaw-workspace/workspace-team",
+        "agentDir": "/Users/zhouqingyi/repos/openclaw-workspace/agents/analyst/agent",
+        "tools": {
+          "allow": [
+            "browser"
+          ],
+          "deny": [
+            "exec",
+            "write",
+            "edit",
+            "nodes"
+          ]
+        }
+      }
+    ]
+  },
+  "tools": {
+    "agentToAgent": {
+      "enabled": true,
+      "allow": [
+        "ceo",
+        "content",
+        "sales",
+        "analyst"
+      ]
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "ceo",
+      "match": {
+        "channel": "feishu",
+        "accountId": "ceo"
+      }
+    },
+    {
+      "agentId": "content",
+      "match": {
+        "channel": "feishu",
+        "accountId": "content"
+      }
+    },
+    {
+      "agentId": "sales",
+      "match": {
+        "channel": "feishu",
+        "accountId": "sales"
+      }
+    },
+    {
+      "agentId": "analyst",
+      "match": {
+        "channel": "feishu",
+        "accountId": "analyst"
+      }
+    }
+  ],
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "channels": {
+    "feishu": {
+      "accounts": {
+        "ceo": {
+          "appId": "cli_a92f9ed9a43adcee",
+          "appSecret": "jZyqPzVptTcyfvP4uyDJoeuJU2WqthYM",
+          "dmPolicy": "pairing"
+        },
+        "content": {
+          "appId": "cli_a92d7d7494b99bcb",
+          "appSecret": "OvhDU3xaJfN20vJfDK6ABcOgp3q0g67p",
+          "dmPolicy": "pairing"
+        },
+        "sales": {
+          "appId": "cli_a92d7dd642badbcb",
+          "appSecret": "MBK3qB7EJZ2OWYjoqbbrCdaFHtBRudHq",
+          "dmPolicy": "pairing"
+        },
+        "analyst": {
+          "appId": "cli_a92d7e1cbc799bc0",
+          "appSecret": "nx1pF58O4ATzZhXQLvzjygczX75UGysE",
+          "dmPolicy": "pairing"
+        }
+      }
+    }
+  },
+  "gateway": {
+    "mode": "local"
+  },
+  "plugins": {
+    "entries": {
+      "feishu": {
+        "enabled": true
+      }
+    }
+  }
+}

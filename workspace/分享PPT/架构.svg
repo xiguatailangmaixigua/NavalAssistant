@@ -1,0 +1,299 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" height="100%" style="background: #0B0D14; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+    <defs>
+        <!-- Background Grid Pattern -->
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="1"/>
+            <circle cx="40" cy="40" r="1" fill="rgba(255,255,255,0.05)"/>
+        </pattern>
+
+        <!-- Filters for Glow Effects -->
+        <filter id="blur-xl" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="80"/>
+        </filter>
+        <filter id="blur-md" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="15"/>
+        </filter>
+        <filter id="glow-core" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+        </filter>
+
+        <!-- Gradients for Connective Data Flow Lines -->
+        <linearGradient id="link1" gradientUnits="userSpaceOnUse" x1="360" y1="370" x2="640" y2="165">
+            <stop offset="0%" stop-color="#45DEC4" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#10B981" stop-opacity="0.8"/>
+        </linearGradient>
+        <linearGradient id="link2" gradientUnits="userSpaceOnUse" x1="370" y1="400" x2="640" y2="295">
+            <stop offset="0%" stop-color="#45DEC4" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.8"/>
+        </linearGradient>
+        <linearGradient id="link3" gradientUnits="userSpaceOnUse" x1="370" y1="420" x2="640" y2="425">
+            <stop offset="0%" stop-color="#45DEC4" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.8"/>
+        </linearGradient>
+        <linearGradient id="link4" gradientUnits="userSpaceOnUse" x1="370" y1="440" x2="640" y2="555">
+            <stop offset="0%" stop-color="#45DEC4" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.8"/>
+        </linearGradient>
+        <linearGradient id="link5" gradientUnits="userSpaceOnUse" x1="360" y1="470" x2="640" y2="685">
+            <stop offset="0%" stop-color="#45DEC4" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.8"/>
+        </linearGradient>
+
+        <linearGradient id="globe-gradient" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="rgba(69, 222, 196, 0.05)"/>
+            <stop offset="50%" stop-color="rgba(69, 222, 196, 0.4)"/>
+            <stop offset="100%" stop-color="rgba(69, 222, 196, 0.05)"/>
+        </linearGradient>
+    </defs>
+
+    <!-- Background Layer -->
+    <rect width="1200" height="800" fill="#0B0D14"/>
+    <rect width="1200" height="800" fill="url(#grid)"/>
+    
+    <!-- Ambient Glows -->
+    <circle cx="250" cy="420" r="250" fill="#45DEC4" opacity="0.08" filter="url(#blur-xl)"/>
+    <circle cx="900" cy="400" r="350" fill="#3B82F6" opacity="0.04" filter="url(#blur-xl)"/>
+
+    <!-- ========================================== -->
+    <!-- PATHS & DATA FLOW (From Core to Cards)     -->
+    <!-- ========================================== -->
+    <g id="data-flows" fill="none" stroke-width="2" stroke-linecap="round">
+        <!-- Base Paths (Faint static lines) -->
+        <path d="M 360 370 C 480 370, 500 165, 640 165" stroke="url(#link1)" opacity="0.2"/>
+        <path d="M 370 400 C 480 400, 500 295, 640 295" stroke="url(#link2)" opacity="0.2"/>
+        <path d="M 370 420 C 500 420, 520 425, 640 425" stroke="url(#link3)" opacity="0.2"/>
+        <path d="M 370 440 C 480 440, 500 555, 640 555" stroke="url(#link4)" opacity="0.2"/>
+        <path d="M 360 470 C 480 470, 500 685, 640 685" stroke="url(#link5)" opacity="0.2"/>
+
+        <!-- Animated Pulses -->
+        <path d="M 360 370 C 480 370, 500 165, 640 165" stroke="url(#link1)" pathLength="100" stroke-dasharray="15 85">
+            <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="2.5s" begin="0s" repeatCount="indefinite"/>
+        </path>
+        <path d="M 370 400 C 480 400, 500 295, 640 295" stroke="url(#link2)" pathLength="100" stroke-dasharray="15 85">
+            <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="2.8s" begin="0.5s" repeatCount="indefinite"/>
+        </path>
+        <path d="M 370 420 C 500 420, 520 425, 640 425" stroke="url(#link3)" pathLength="100" stroke-dasharray="15 85">
+            <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="2.2s" begin="1.2s" repeatCount="indefinite"/>
+        </path>
+        <path d="M 370 440 C 480 440, 500 555, 640 555" stroke="url(#link4)" pathLength="100" stroke-dasharray="15 85">
+            <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="2.6s" begin="0.8s" repeatCount="indefinite"/>
+        </path>
+        <path d="M 360 470 C 480 470, 500 685, 640 685" stroke="url(#link5)" pathLength="100" stroke-dasharray="15 85">
+            <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="3.0s" begin="0.2s" repeatCount="indefinite"/>
+        </path>
+    </g>
+
+    <!-- ========================================== -->
+    <!-- LEFT PANEL: COMMAND CENTER                 -->
+    <!-- ========================================== -->
+    <!-- Tech Frame Background -->
+    <rect x="50" y="80" width="400" height="640" rx="16" fill="#11131A" fill-opacity="0.6" stroke="#1E2433" stroke-width="1"/>
+    
+    <!-- Title Section -->
+    <g transform="translate(250, 140)">
+        <text x="0" y="0" font-size="28" font-weight="800" fill="#F8FAFC" text-anchor="middle" letter-spacing="1">
+            🛡️ 西瓜籽 <tspan fill="#45DEC4">XiGuaZi</tspan>
+        </text>
+        <text x="0" y="26" font-size="12" font-weight="600" fill="#94A3B8" text-anchor="middle" letter-spacing="3">COMMAND CENTER</text>
+        <line x1="-80" y1="45" x2="80" y2="45" stroke="#45DEC4" stroke-width="1" opacity="0.4"/>
+        <text x="0" y="70" font-size="14" fill="#CBD5E1" text-anchor="middle">总揽全局，战略任务拆解与分配</text>
+    </g>
+
+    <!-- Globe / Central Core -->
+    <g transform="translate(250, 420)">
+        <!-- Globe Wireframe (Vercel Style) -->
+        <circle cx="0" cy="0" r="140" fill="none" stroke="url(#globe-gradient)" stroke-width="1"/>
+        <path d="M 0 -140 A 140 140 0 0 0 0 140" fill="none" stroke="url(#globe-gradient)" stroke-width="1"/>
+        <path d="M 0 -140 A 90 140 0 0 0 0 140" fill="none" stroke="url(#globe-gradient)" stroke-width="1"/>
+        <path d="M 0 -140 A 45 140 0 0 0 0 140" fill="none" stroke="url(#globe-gradient)" stroke-width="1"/>
+        <path d="M 0 -140 A 0 140 0 0 0 0 140" fill="none" stroke="url(#globe-gradient)" stroke-width="1"/>
+        <path d="M 0 -140 A 45 140 0 0 1 0 140" fill="none" stroke="url(#globe-gradient)" stroke-width="1"/>
+        <path d="M 0 -140 A 90 140 0 0 1 0 140" fill="none" stroke="url(#globe-gradient)" stroke-width="1"/>
+        <path d="M 0 -140 A 140 140 0 0 1 0 140" fill="none" stroke="url(#globe-gradient)" stroke-width="1"/>
+        <!-- Latitudes -->
+        <ellipse cx="0" cy="0" rx="140" ry="40" fill="none" stroke="url(#globe-gradient)" stroke-width="1"/>
+        <ellipse cx="0" cy="0" ry="90" rx="140" fill="none" stroke="url(#globe-gradient)" stroke-width="1"/>
+
+        <!-- Core Node -->
+        <circle cx="0" cy="0" r="28" fill="#0A0B10" stroke="#45DEC4" stroke-width="2" filter="url(#glow-core)"/>
+        <!-- Core Pulse Animations -->
+        <circle cx="0" cy="0" r="18" fill="#45DEC4" opacity="0.8">
+            <animate attributeName="opacity" values="0.8; 0.2; 0.8" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="18" fill="none" stroke="#45DEC4" stroke-width="2">
+            <animate attributeName="r" values="18; 50; 18" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1; 0; 0" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="18" fill="none" stroke="#45DEC4" stroke-width="1">
+            <animate attributeName="r" values="18; 70; 18" dur="2.5s" begin="0.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.8; 0; 0" dur="2.5s" begin="0.5s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Center Dot -->
+        <circle cx="0" cy="0" r="6" fill="#0B0D14"/>
+    </g>
+
+    <!-- Architecture Description -->
+    <g transform="translate(250, 650)">
+        <rect x="-160" y="-20" width="320" height="70" rx="8" fill="#0A0B10" stroke="#1E2433" stroke-width="1"/>
+        <rect x="-160" y="-20" width="4" height="70" rx="2" fill="#45DEC4"/>
+        <text x="0" y="8" font-size="14" font-family="'SF Mono', Consolas, Menlo, Courier, monospace" fill="#45DEC4" text-anchor="middle">架构: workspace-main</text>
+        <text x="0" y="30" font-size="12" fill="#64748B" text-anchor="middle">独立决策记忆 • 拒绝执行噪音</text>
+        
+        <!-- Subtle pulsing box shadow effect via layered rects -->
+        <rect x="-160" y="-20" width="320" height="70" rx="8" fill="none" stroke="#45DEC4" stroke-width="1" opacity="0">
+            <animate attributeName="opacity" values="0; 0.4; 0" dur="4s" repeatCount="indefinite"/>
+        </rect>
+    </g>
+
+
+    <!-- ========================================== -->
+    <!-- RIGHT PANEL: COMBAT UNITS (CARDS)          -->
+    <!-- ========================================== -->
+
+    <!-- Section Header -->
+    <g transform="translate(640, 75)">
+        <text x="0" y="0" font-size="20" font-weight="700" fill="#F8FAFC">⚔️ [作战单元] 实时卡片</text>
+        <g transform="translate(250, -16)">
+            <rect x="0" y="0" width="85" height="22" rx="11" fill="#1E293B" stroke="#334155"/>
+            <circle cx="14" cy="11" r="4" fill="#10B981">
+                <animate attributeName="opacity" values="1; 0.3; 1" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <text x="26" y="15" font-size="11" font-weight="bold" fill="#10B981">READY</text>
+        </g>
+    </g>
+
+    <!-- Card 1: Content Marketing -->
+    <!-- Anchor Y: 165 -->
+    <g transform="translate(640, 115)">
+        <!-- Card Frame -->
+        <rect x="0" y="0" width="480" height="100" rx="10" fill="#12141C" stroke="#1F2536" stroke-width="1"/>
+        <rect x="0" y="0" width="4" height="100" rx="2" fill="#10B981"/>
+        <!-- Content -->
+        <text x="25" y="30" font-size="16" font-weight="600" fill="#F8FAFC">✍️ 内容-营销</text>
+        <text x="455" y="30" font-size="12" font-weight="500" fill="#10B981" text-anchor="end">Status: 🟢 Ready</text>
+        
+        <!-- Agent Pill -->
+        <rect x="25" y="45" width="200" height="24" rx="4" fill="#10B981" fill-opacity="0.1" stroke="#10B981" stroke-opacity="0.4"/>
+        <text x="35" y="61" font-size="11" font-family="'SF Mono', Consolas, monospace" fill="#10B981">product-marketing-context</text>
+        
+        <!-- Output -->
+        <text x="25" y="85" font-size="13" fill="#94A3B8">产出：<tspan fill="#10B981">3 篇深度技术博客 (完成)</tspan></text>
+
+        <!-- Connecting Node -->
+        <circle cx="0" cy="50" r="4" fill="#10B981"/>
+        <circle cx="0" cy="50" r="4" fill="none" stroke="#10B981" stroke-width="1.5">
+            <animate attributeName="r" values="4; 12; 4" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1; 0; 0" dur="2s" repeatCount="indefinite"/>
+        </circle>
+    </g>
+
+    <!-- Card 2: Sales SDR -->
+    <!-- Anchor Y: 295 -->
+    <g transform="translate(640, 245)">
+        <rect x="0" y="0" width="480" height="100" rx="10" fill="#12141C" stroke="#1F2536" stroke-width="1"/>
+        <rect x="0" y="0" width="4" height="100" rx="2" fill="#F59E0B"/>
+        
+        <text x="25" y="30" font-size="16" font-weight="600" fill="#F8FAFC">📞 销售-SDR</text>
+        <text x="455" y="30" font-size="12" font-weight="500" fill="#F59E0B" text-anchor="end">Status: 🟡 Active</text>
+        
+        <!-- Agent Pills -->
+        <rect x="25" y="45" width="85" height="24" rx="4" fill="#F59E0B" fill-opacity="0.1" stroke="#F59E0B" stroke-opacity="0.4"/>
+        <text x="35" y="61" font-size="11" font-family="'SF Mono', Consolas, monospace" fill="#F59E0B">cold-email</text>
+        
+        <rect x="118" y="45" width="135" height="24" rx="4" fill="#F59E0B" fill-opacity="0.1" stroke="#F59E0B" stroke-opacity="0.4"/>
+        <text x="128" y="61" font-size="11" font-family="'SF Mono', Consolas, monospace" fill="#F59E0B">sales-enablement</text>
+        
+        <!-- Output -->
+        <text x="25" y="85" font-size="13" fill="#94A3B8">产出：<tspan fill="#F59E0B">50 封个性化冷邮件 (发送中)</tspan></text>
+
+        <!-- Connecting Node -->
+        <circle cx="0" cy="50" r="4" fill="#F59E0B"/>
+        <circle cx="0" cy="50" r="4" fill="none" stroke="#F59E0B" stroke-width="1.5">
+            <animate attributeName="r" values="4; 12; 4" dur="2.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1; 0; 0" dur="2.2s" repeatCount="indefinite"/>
+        </circle>
+    </g>
+
+    <!-- Card 3: Growth Strategy -->
+    <!-- Anchor Y: 425 -->
+    <g transform="translate(640, 375)">
+        <rect x="0" y="0" width="480" height="100" rx="10" fill="#12141C" stroke="#1F2536" stroke-width="1"/>
+        <rect x="0" y="0" width="4" height="100" rx="2" fill="#3B82F6"/>
+        
+        <text x="25" y="30" font-size="16" font-weight="600" fill="#F8FAFC">📈 增长-策略</text>
+        <text x="455" y="30" font-size="12" font-weight="500" fill="#3B82F6" text-anchor="end">Status: 🔵 Planned</text>
+        
+        <!-- Agent Pills -->
+        <rect x="25" y="45" width="125" height="24" rx="4" fill="#3B82F6" fill-opacity="0.1" stroke="#3B82F6" stroke-opacity="0.4"/>
+        <text x="35" y="61" font-size="11" font-family="'SF Mono', Consolas, monospace" fill="#3B82F6">launch-strategy</text>
+        
+        <rect x="158" y="45" width="125" height="24" rx="4" fill="#3B82F6" fill-opacity="0.1" stroke="#3B82F6" stroke-opacity="0.4"/>
+        <text x="168" y="61" font-size="11" font-family="'SF Mono', Consolas, monospace" fill="#3B82F6">marketing-ideas</text>
+        
+        <!-- Output -->
+        <text x="25" y="85" font-size="13" fill="#94A3B8">计划：<tspan fill="#3B82F6">Product Hunt 发布矩阵</tspan></text>
+
+        <!-- Connecting Node -->
+        <circle cx="0" cy="50" r="4" fill="#3B82F6"/>
+        <circle cx="0" cy="50" r="4" fill="none" stroke="#3B82F6" stroke-width="1.5">
+            <animate attributeName="r" values="4; 12; 4" dur="1.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1; 0; 0" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+    </g>
+
+    <!-- Card 4: Conversion CRO -->
+    <!-- Anchor Y: 555 -->
+    <g transform="translate(640, 505)">
+        <rect x="0" y="0" width="480" height="100" rx="10" fill="#12141C" stroke="#1F2536" stroke-width="1"/>
+        <rect x="0" y="0" width="4" height="100" rx="2" fill="#06B6D4"/>
+        
+        <text x="25" y="30" font-size="16" font-weight="600" fill="#F8FAFC">🎯 转化-CRO</text>
+        <text x="455" y="30" font-size="12" font-weight="500" fill="#06B6D4" text-anchor="end">Status: 🔵 Planned</text>
+        
+        <!-- Agent Pills -->
+        <rect x="25" y="45" width="80" height="24" rx="4" fill="#06B6D4" fill-opacity="0.1" stroke="#06B6D4" stroke-opacity="0.4"/>
+        <text x="35" y="61" font-size="11" font-family="'SF Mono', Consolas, monospace" fill="#06B6D4">page-cro</text>
+        
+        <rect x="113" y="45" width="135" height="24" rx="4" fill="#06B6D4" fill-opacity="0.1" stroke="#06B6D4" stroke-opacity="0.4"/>
+        <text x="123" y="61" font-size="11" font-family="'SF Mono', Consolas, monospace" fill="#06B6D4">pricing-strategy</text>
+        
+        <!-- Output -->
+        <text x="25" y="85" font-size="13" fill="#94A3B8">计划：<tspan fill="#06B6D4">着陆页 Headline A/B 测试</tspan></text>
+
+        <!-- Connecting Node -->
+        <circle cx="0" cy="50" r="4" fill="#06B6D4"/>
+        <circle cx="0" cy="50" r="4" fill="none" stroke="#06B6D4" stroke-width="1.5">
+            <animate attributeName="r" values="4; 12; 4" dur="2.4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1; 0; 0" dur="2.4s" repeatCount="indefinite"/>
+        </circle>
+    </g>
+
+    <!-- Card 5: Competitor Analysis -->
+    <!-- Anchor Y: 685 -->
+    <g transform="translate(640, 635)">
+        <rect x="0" y="0" width="480" height="100" rx="10" fill="#12141C" stroke="#1F2536" stroke-width="1"/>
+        <rect x="0" y="0" width="4" height="100" rx="2" fill="#8B5CF6"/>
+        
+        <text x="25" y="30" font-size="16" font-weight="600" fill="#F8FAFC">🔍 竞品-分析</text>
+        <text x="455" y="30" font-size="12" font-weight="500" fill="#8B5CF6" text-anchor="end">Status: 🟣 Monitor</text>
+        
+        <!-- Agent Pills -->
+        <rect x="25" y="45" width="100" height="24" rx="4" fill="#8B5CF6" fill-opacity="0.1" stroke="#8B5CF6" stroke-opacity="0.4"/>
+        <text x="35" y="61" font-size="11" font-family="'SF Mono', Consolas, monospace" fill="#8B5CF6">jina-reader</text>
+        
+        <rect x="133" y="45" width="185" height="24" rx="4" fill="#8B5CF6" fill-opacity="0.1" stroke="#8B5CF6" stroke-opacity="0.4"/>
+        <text x="143" y="61" font-size="11" font-family="'SF Mono', Consolas, monospace" fill="#8B5CF6">competitor-alternatives</text>
+        
+        <!-- Output -->
+        <text x="25" y="85" font-size="13" fill="#94A3B8">监控：<tspan fill="#8B5CF6">OpenRouter, Dify, Together AI</tspan></text>
+
+        <!-- Connecting Node -->
+        <circle cx="0" cy="50" r="4" fill="#8B5CF6"/>
+        <circle cx="0" cy="50" r="4" fill="none" stroke="#8B5CF6" stroke-width="1.5">
+            <animate attributeName="r" values="4; 12; 4" dur="2.6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1; 0; 0" dur="2.6s" repeatCount="indefinite"/>
+        </circle>
+    </g>
+
+</svg>
